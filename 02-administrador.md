@@ -34,14 +34,16 @@ Este guia orienta administradores de sistemas e gestores de TI na instalação, 
 
 ## 2. Diagnóstico em Semáforo e Configuração do `core_ai`
 
-O Avalis utiliza o subsistema oficial de inteligência artificial do Moodle (`core_ai`). Para verificar a prontidão do seu ambiente, acesse o **Assistente de Prontidão**:
-**Administração do Site > Plugins > Plugins Locais > Avalis > Assistente de Prontidão** (ou acesse a URL `local/avalis/setup.php`).
+O Avalis utiliza o subsistema oficial de inteligência artificial do Moodle (`core_ai`). Para verificar a prontidão do seu ambiente, acesse o **Assistente de Conexão**:
+**Administração do Site > Plugins > Plugins Locais > Avalis > Assistente de Conexão** (ou acesse a URL `/local/avalis/setup.php`).
+
+![Assistente do Subsistema de IA](assets/img/02-assistente-ia.png)
 
 ```mermaid
 flowchart LR
     S{"Semáforo de Prontidão"}
     S -- "Verde (Apto)" --> G["Subsistema core_ai ativo e provedor configurado com sucesso."]
-    S -- "Amarelo (Atenção)" --> Y["core_ai ativo, mas provedor não responde ou saldo baixo."]
+    S -- "Amarelo (Atenção)" --> Y["core_ai ativo, mas provedor não responde ou sem saldo."]
     S -- "Vermelho (Crítico)" --> R["core_ai desativado ou nenhuma credencial configurada."]
 
     classDef green fill:#d4edda,stroke:#28a745,color:#155724;
@@ -55,7 +57,7 @@ flowchart LR
 
 {: .note }
 > **Como ativar o `core_ai` no Moodle:**  
-> Navegue até **Administração do Site > Recursos Gerais > IA (Inteligência Artificial)**. Ative a funcionalidade geral de IA e registre um provedor (por exemplo, OpenAI ou Azure OpenAI) com sua chave de API institucional.
+> Navegue até **Administração do Site > Geral > Categoria IA > Provedores de IA**. Ative o provedor desejado (por exemplo, OpenAI API provider ou Google Gemini) com sua chave de API institucional.
 
 ---
 
@@ -65,18 +67,29 @@ A escolha do modelo de inteligência artificial define o equilíbrio ideal entre
 
 | Modelo | Provedor | Custo Entrada (1M) | Custo Saída (1M) | Custo Médio / Tarefa | Recomendação Pedagógica |
 |---|---|---|---|---|---|
-| **GPT-4o mini** | OpenAI | \$0,15 USD | \$0,60 USD | ~\$0,0005 USD | **Altamente Recomendado:** Excelente custo-benefício, precisão em rubricas e baixa latência. |
-| **Claude 3.5 Haiku** | Anthropic | \$0,80 USD | \$4,00 USD | ~\$0,0028 USD | **Excelente:** Alta capacidade de interpretação de textos complexos e argumentativos. |
-| **Gemini 1.5 Flash** | Google | \$0,075 USD | \$0,30 USD | ~\$0,0003 USD | **Mais Econômico:** Janela de contexto gigantesca, ideal para turmas massivas com orçamentos restritos. |
-| **GPT-4o / Claude 3.5 Sonnet** | OpenAI / Anthropic | \$2,50 a \$3,00 USD | \$10,00 a \$15,00 USD | ~\$0,0100 USD | **Uso Pontual:** Recomendado apenas para teses ou trabalhos de pós-graduação complexos. |
+| **Gemini 3.6 Flash** | Google | \$0,075 USD | \$0,30 USD | ~\$0,0003 USD | **Mais Recomendado:** Ultrarrápido, menor custo do mercado e excelente adesão a esquemas JSON. |
+| **GPT-4o mini** | OpenAI | \$0,15 USD | \$0,60 USD | ~\$0,0005 USD | **Excelente Alternativa:** Excelente estabilidade em rubricas oficiais e baixa latência. |
+| **Claude 3.5 Haiku** | Anthropic | \$0,80 USD | \$4,00 USD | ~\$0,0028 USD | **Devolutivas Ricas:** Alta capacidade de raciocínio pedagógico para redações complexas. |
+| **Llama 3.3 70B** | Meta / Local | Próprio | Próprio | Variável | **Soberano / On-Premise:** Para instituições com restrições severas de dados na nuvem. |
 
 {: .tip }
 > **Estimativa de Custo Mensal:**  
-> Para um curso com **1.000 submissões** mensais utilizando o **GPT-4o mini**, o custo financeiro total estimado fica em torno de **\$0,50 a \$0,80 USD** (menos de R\$ 5,00 mensais).
+> Para um curso com **1.000 submissões** mensais utilizando o **Gemini 3.6 Flash** ou **GPT-4o mini**, o custo financeiro total estimado fica em torno de **\$0,30 a \$0,80 USD** (menos de R\$ 5,00 mensais).
 
 ---
 
-## 4. Governança Financeira e Tetos Orçamentários
+## 4. Configurações Globais e Governança do Prompt Institucional
+
+Acesse **Administração do Site > Plugins > Plugins Locais > Avalis > Configurações Gerais** (`/admin/settings.php?section=local_avalis_settings`):
+
+![Configurações Gerais do Avalis](assets/img/01-configuracoes-gerais.png)
+
+### Parâmetros Administrativos
+1. **Ativar Avalis Globalmente (`enabled`):** Habilita o plugin para ser usado pelos professores e designers instrucionais em todo o site.
+2. **Teto Padrão de Tentativas (`maxattempts_default`):** Valor sugerido por padrão na criação de novas tarefas (padrão: 3).
+3. **Custo por 1M de Tokens (`token_cost_per_million`):** Valor monetário de referência utilizado no cálculo de telemetria do Painel de Gestão (aceita decimais com ponto ou vírgula, ex: `1.50` ou `1,50`).
+4. **Consentimento LGPD (`require_consent`):** Define se o cursante visualiza apenas um banner informativo discreto ou se deve confirmar termo formal de aceite antes do envio (com opção de recusa para correção exclusivamente humana).
+5. **Prompt Pedagógico Padrão do Sistema (`system_prompt_default`):** Diretrizes pedagógicas e tom que orientam a IA em todas as avaliações da instituição. Acompanha texto formativo padrão pronto e conta com botão nativo para restaurar os padrões da instalação a qualquer momento.
 
 Para evitar surpresas com faturas de API, o Avalis oferece travas globais de consumo financeiro:
 Acesse **Administração do Site > Plugins > Plugins Locais > Avalis > Configurações Globais**:

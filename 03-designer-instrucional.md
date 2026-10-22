@@ -14,13 +14,18 @@ Este guia apresenta as diretrizes pedagógicas e técnicas para que designers in
 
 Ao criar ou editar uma atividade do tipo **Tarefa**:
 
-1. Na seção **Método de Avaliação**, selecione obrigatoriamente **Rubrica** (`Rubric`).
-2. Na seção **Tentativas de Envio**, configure **Reabrir tentativas** como **Automaticamente até passar** e limite o **Número máximo de tentativas** para **3**.
-3. Na seção expandida **Avalis - Avaliação Formativa com IA**:
-   - **Habilitar Avalis nesta Tarefa:** Marque como `Sim`.
-   - **Gabarito Oculto / Orientações para a IA:** Insira as instruções pedagógicas confidenciais (veja a seguir).
-   - **Tom do Feedback:** Escolha entre *Encorajador*, *Técnico-Acadêmico* ou *Direto e Objetivo*.
-   - **Permitir Verificação Prévia de Rascunho:** Habilite para que os alunos possam autoavaliar rascunhos sem impacto na nota.
+1. Na seção **Nota**, defina o **Método de avaliação** como **Rubrica** (`Rubric`).
+2. Na seção **Tentativas de Envio**, defina o número de tentativas ou deixe o Avalis gerenciar o teto formativo configurado.
+3. Na seção expandida **Avalis — Tutoria e Avaliação Formativa com IA**:
+   - **Habilitar Avalis nesta Tarefa:** Marque como ativo.
+   - **Teto de Tentativas Formativas:** Escolha entre 1 e 5 tentativas (recomendado: 3).
+   - **Permitir Verificar Rascunho com IA:** Habilite para que os alunos possam autoavaliar rascunhos em tempo real antes do envio final, sem gerar nota.
+   - **Citar Material de Referência na Devolutiva:** Ativa a indicação precisa de trechos dos materiais da disciplina nas orientações de estudo.
+   - **Usar Arquivos Públicos da Tarefa:** Inclui enunciados e anexos da tarefa no prompt de contexto da IA.
+   - **Gabarito e Material Oculto:** Campo confidencial exclusivo para a IA com argumentos esperados e critérios específicos que os alunos não devem ver.
+   - **Prompt Padrão Institucional (Informativo):** Uma caixa visual exibe as diretrizes ativas configuradas pelo Administrador do Moodle em todo o site.
+   - **Instruções Pedagógicas Personalizadas para a IA (`custom_prompt`):** Espaço para o professor ou designer instrucional personalizar o tom (ex.: acolhedor, rigoroso), foco conceitual específico ou exigências metodológicas desta atividade. Se deixado em branco, a IA aplicará as diretrizes institucionais automaticamente.
+   - **Materiais de Apoio do Curso:** Selecione módulos do curso para fundamentar e ancorar as respostas da IA nos materiais da disciplina.
 
 {: .tip }
 > **Segredo Pedagógico do Gabarito Oculto:**  
