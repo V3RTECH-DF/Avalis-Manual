@@ -1,0 +1,5 @@
+[
+  { "termo": "rascunho", "espera": "/cursante/", "ate": 3, "porque": "verificar rascunho é a tarefa do cursante" },
+  { "termo": "fila de socorro", "espera": "/administrador/", "ate": 3, "porque": "a Fila de Socorro é operada no painel de gestão" },
+  { "termo": "aluno", "espera": "/cursante/", "ate": 3, "porque": "sinônimo aluno = cursante" }
+]

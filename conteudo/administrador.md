@@ -1,10 +1,12 @@
 ---
-title: 2. Guia do Administrador
-layout: default
-nav_order: 3
+title: Guia do administrador
+sidebar:
+  label: Administrador do Moodle
+tema: administracao
+ordem: 1
+papeis:
+  - administrador
 ---
-
-# 2. Guia do Administrador
 
 Este guia orienta administradores de sistemas e gestores de TI na instalação, configuração e governança operacional do Avalis no Moodle.
 
@@ -37,27 +39,18 @@ Este guia orienta administradores de sistemas e gestores de TI na instalação, 
 O Avalis utiliza o subsistema oficial de inteligência artificial do Moodle (`core_ai`). Para verificar a prontidão do seu ambiente, acesse o **Assistente de Conexão**:
 **Administração do Site > Plugins > Plugins Locais > Avalis > Assistente de Conexão** (ou acesse a URL `/local/avalis/setup.php`).
 
-![Assistente do Subsistema de IA](assets/img/02-assistente-ia.png)
+![Assistente do Subsistema de IA](/assets/img/02-assistente-ia.png)
 
-```mermaid
-flowchart LR
-    S{"Semáforo de Prontidão"}
-    S -- "Verde (Apto)" --> G["Subsistema core_ai ativo e provedor configurado com sucesso."]
-    S -- "Amarelo (Atenção)" --> Y["core_ai ativo, mas provedor não responde ou sem saldo."]
-    S -- "Vermelho (Crítico)" --> R["core_ai desativado ou nenhuma credencial configurada."]
+| Cor | Significado |
+|---|---|
+| Verde (apto) | Subsistema `core_ai` ativo e provedor configurado com sucesso. |
+| Amarelo (atenção) | `core_ai` ativo, mas o provedor não responde ou está sem saldo. |
+| Vermelho (crítico) | `core_ai` desativado ou nenhuma credencial configurada. |
 
-    classDef green fill:#d4edda,stroke:#28a745,color:#155724;
-    classDef yellow fill:#fff3cd,stroke:#ffc107,color:#856404;
-    classDef red fill:#f8d7da,stroke:#dc3545,color:#721c24;
-
-    class G green;
-    class Y yellow;
-    class R red;
-```
-
-{: .note }
-> **Como ativar o `core_ai` no Moodle:**  
-> Navegue até **Administração do Site > Geral > Categoria IA > Provedores de IA**. Ative o provedor desejado (por exemplo, OpenAI API provider ou Google Gemini) com sua chave de API institucional.
+:::note[Nota]
+**Como ativar o `core_ai` no Moodle:**
+Navegue até **Administração do Site > Geral > Categoria IA > Provedores de IA**. Ative o provedor desejado (por exemplo, OpenAI API provider ou Google Gemini) com sua chave de API institucional.
+:::
 
 ---
 
@@ -72,9 +65,10 @@ A escolha do modelo de inteligência artificial define o equilíbrio ideal entre
 | **Claude 3.5 Haiku** | Anthropic | \$0,80 USD | \$4,00 USD | ~\$0,0028 USD | **Devolutivas Ricas:** Alta capacidade de raciocínio pedagógico para redações complexas. |
 | **Llama 3.3 70B** | Meta / Local | Próprio | Próprio | Variável | **Soberano / On-Premise:** Para instituições com restrições severas de dados na nuvem. |
 
-{: .tip }
-> **Estimativa de Custo Mensal:**  
-> Para um curso com **1.000 submissões** mensais utilizando o **Gemini 3.6 Flash** ou **GPT-4o mini**, o custo financeiro total estimado fica em torno de **\$0,30 a \$0,80 USD** (menos de R\$ 5,00 mensais).
+:::tip[Dica]
+**Estimativa de Custo Mensal:**
+Para um curso com **1.000 submissões** mensais utilizando o **Gemini 3.6 Flash** ou **GPT-4o mini**, o custo financeiro total estimado fica em torno de **\$0,30 a \$0,80 USD** (menos de R\$ 5,00 mensais).
+:::
 
 ---
 
@@ -82,7 +76,7 @@ A escolha do modelo de inteligência artificial define o equilíbrio ideal entre
 
 Acesse **Administração do Site > Plugins > Plugins Locais > Avalis > Configurações Gerais** (`/admin/settings.php?section=local_avalis_settings`):
 
-![Configurações Gerais do Avalis](assets/img/01-configuracoes-gerais.png)
+![Configurações Gerais do Avalis](/assets/img/01-configuracoes-gerais.png)
 
 ### Parâmetros Administrativos
 1. **Ativar Avalis Globalmente (`enabled`):** Habilita o plugin para ser usado pelos professores e designers instrucionais em todo o site.
@@ -106,13 +100,11 @@ Acesse **Administração do Site > Plugins > Plugins Locais > Avalis > Configura
 
 O **Painel de Gestão** (`local/avalis/dashboard.php`) é a central de comando da coordenação pedagógica. Ele reúne três instrumentos fundamentais:
 
-```mermaid
-graph TD
-    D["Painel de Gestão (dashboard.php)"]
-    D --> FS["1. Fila de Socorro<br/>Submissões com 3 tentativas, PDFs ilegíveis e erros"]
-    D --> TP["2. Termômetro Pedagógico<br/>Taxa de aprovação na 1ª, 2ª e 3ª tentativas"]
-    D --> TC["3. Controle de Custos<br/>Consumo de tokens e projeção em tempo real"]
-```
+O Painel de Gestão (`dashboard.php`) reúne três áreas:
+
+1. **Fila de Socorro:** submissões com 3 tentativas, PDFs ilegíveis e erros.
+2. **Termômetro Pedagógico:** taxa de aprovação na 1ª, 2ª e 3ª tentativas.
+3. **Controle de Custos:** consumo de tokens e projeção em tempo real.
 
 ### O que entra na Fila de Socorro?
 1. **Cursantes que Atingiram o Teto de 3 Tentativas:** O aluno realizou 3 tentativas sem atingir a nota mínima. A submissão é congelada para avaliação e orientação direta do professor.

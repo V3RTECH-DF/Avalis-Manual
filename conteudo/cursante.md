@@ -1,10 +1,12 @@
 ---
-title: 4. Guia do Cursante
-layout: default
-nav_order: 5
+title: Guia do cursante
+sidebar:
+  label: Cursante
+tema: estudante
+ordem: 1
+papeis:
+  - cursante
 ---
-
-# 4. Guia do Cursante
 
 Bem-vindo ao guia de uso do estudante. No ambiente do Avalis, a avaliação não serve para punir erros, mas para apoiar você em cada etapa da sua aprendizagem.
 
@@ -24,25 +26,20 @@ Em cursos que utilizam o Avalis, você tem a oportunidade de **aprender fazendo 
 
 Antes de enviar sua resposta definitiva, você pode conferir como o seu trabalho está sendo compreendido com o botão **"Verificar Rascunho com Avalis"**.
 
-```mermaid
-flowchart TD
-    A["Escrever resposta ou anexar documento"] --> B["Clicar em 'Verificar Rascunho'"]
-    B --> C["Aguardar a leitura instantânea da IA (15 a 30s)"]
-    C --> D["Abrir o Modal de Diagnóstico Formativo"]
-    D --> E["Ler pontos fortes e oportunidades de melhoria"]
-    E --> F["Ajustar o texto com tranquilidade"]
-    F --> G["Submeter a tarefa oficialmente quando estiver seguro!"]
+:::passos
+1. Escreva a resposta ou anexe o documento.
+2. Clique em **Verificar Rascunho**.
+3. Aguarde a leitura da IA (15 a 30 segundos).
+4. Abra o diagnóstico formativo.
+5. Leia os pontos fortes e as oportunidades de melhoria.
+6. Ajuste o texto com tranquilidade.
+7. Envie a tarefa oficialmente quando se sentir seguro.
+:::
 
-    classDef step fill:#e8f4fd,stroke:#0d6efd,color:#084298;
-    classDef highlight fill:#d1e7dd,stroke:#198754,color:#0f5132;
-
-    class A,B,C,D,E,F step;
-    class G highlight;
-```
-
-{: .note }
-> **Fique Tranquilo:**  
-> A verificação de rascunho **NÃO grava nota no livro de notas**, não consome suas tentativas oficiais e não é visível como avaliação definitiva. Ela é uma ferramenta de estudo exclusiva para a sua autoavaliação.
+:::note[Nota]
+**Fique Tranquilo:**
+A verificação de rascunho **NÃO grava nota no livro de notas**, não consome suas tentativas oficiais e não é visível como avaliação definitiva. Ela é uma ferramenta de estudo exclusiva para a sua autoavaliação.
+:::
 
 ---
 
@@ -57,11 +54,12 @@ Você pode enviar seu trabalho digitando diretamente na caixa de texto do Moodle
 - **Texto Puro (`.txt`):** Arquivos de texto sem formatação.
 
 ### ⚠️ Atenção Crítica: PDFs Escaneados ou Fotos de Caderno
-{: .warning }
-> **Evite Enviar Fotos ou Scans sem Reconhecimento de Texto:**  
-> Se você tirar uma foto com a câmera do celular de uma folha de papel ou digitalizar um documento sem aplicar OCR (reconhecimento óptico de caracteres), o arquivo é apenas uma imagem. O Avalis **não conseguirá ler o texto** e sua submissão será sinalizada com erro de leitura.
-> 
-> **Dica:** Certifique-se de que você consegue selecionar e copiar trechos do texto dentro do seu PDF antes de fazer o envio.
+:::caution[Atenção]
+**Evite Enviar Fotos ou Scans sem Reconhecimento de Texto:**
+Se você tirar uma foto com a câmera do celular de uma folha de papel ou digitalizar um documento sem aplicar OCR (reconhecimento óptico de caracteres), o arquivo é apenas uma imagem. O Avalis **não conseguirá ler o texto** e sua submissão será sinalizada com erro de leitura.
+
+**Dica:** Certifique-se de que você consegue selecionar e copiar trechos do texto dentro do seu PDF antes de fazer o envio.
+:::
 
 ---
 

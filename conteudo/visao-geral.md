@@ -1,18 +1,19 @@
 ---
-title: 1. Visão Geral
-layout: default
-nav_order: 2
+title: Visão geral e fundamentos pedagógicos
+sidebar:
+  label: Visão geral
+tema: comecar
+ordem: 1
 ---
-
-# 1. Visão Geral e Fundamentos Pedagógicos
 
 ## A Nota como Obstáculo Pedagógico
 
 Na educação tradicional, a atribuição precoce de uma nota numérica atua frequentemente como um encerramento prematuro do raciocínio. Estudos clássicos em avaliação educacional (como as pesquisas de Ruth Butler e de Black & Wiliam) demonstram que, ao receberem uma nota acompanhada de comentários, os estudantes fixam sua atenção no número e ignoram as orientações textuais de melhoria.
 
-{: .important }
-> **O Paradigma da Avaliação Formativa:**  
-> A aprendizagem significativa não acontece na atribuição do veredito, mas no intervalo entre a identificação do equívoco e a sua reelaboração. O Avalis foi projetado para sustentar esse intervalo, fornecendo diagnósticos ricos e claros para que o cursante saiba exatamente onde avançar.
+:::danger[Importante]
+**O Paradigma da Avaliação Formativa:**
+A aprendizagem significativa não acontece na atribuição do veredito, mas no intervalo entre a identificação do equívoco e a sua reelaboração. O Avalis foi projetado para sustentar esse intervalo, fornecendo diagnósticos ricos e claros para que o cursante saiba exatamente onde avançar.
+:::
 
 O Avalis adota o princípio de que a inteligência artificial não deve ser usada para classificar pessoas, mas para ampliar o tempo de tutoria e feedback de qualidade.
 
@@ -22,39 +23,11 @@ O Avalis adota o princípio de que a inteligência artificial não deve ser usad
 
 Para operacionalizar a avaliação formativa sem sobrecarregar a equipe docente com dezenas de correções manuais sucessivas, o Avalis estrutura o fluxo de envio em até **três etapas de aprimoramento**:
 
-```mermaid
-flowchart TD
-    subgraph S1["Tentativa 1"]
-        E1["Envio da Tarefa"] --> IA1["Avaliação Formativa via IA"]
-        IA1 --> N1{"Atingiu a nota<br/>de aprovação?"}
-        N1 -- Sim --> OK1["Aprovado com Sucesso<br/>(Tentativa Concluída)"]
-        N1 -- Não --> R1["Reabertura Automática<br/>+ Diagnóstico Orientador"]
-    end
-
-    subgraph S2["Tentativa 2"]
-        R1 --> E2["Refação e Reenvio"]
-        E2 --> IA2["Nova Avaliação Diagnóstica"]
-        IA2 --> N2{"Atingiu a nota<br/>de aprovação?"}
-        N2 -- Sim --> OK2["Aprovado com Sucesso"]
-        N2 -- Não --> R2["Segunda Reabertura<br/>+ Diagnóstico Aprofundado"]
-    end
-
-    subgraph S3["Tentativa 3 (Final)"]
-        R2 --> E3["Última Refação"]
-        E3 --> IA3["Avaliação IA Final"]
-        IA3 --> N3{"Atingiu a nota?"}
-        N3 -- Sim --> OK3["Aprovado"]
-        N3 -- Não --> FS["Encaminhamento para a<br/>Fila de Socorro (Professor)"]
-    end
-
-    classDef ok fill:#d4edda,stroke:#28a745,color:#155724;
-    classDef warn fill:#fff3cd,stroke:#ffc107,color:#856404;
-    classDef danger fill:#f8d7da,stroke:#dc3545,color:#721c24;
-
-    class OK1,OK2,OK3 ok;
-    class R1,R2 warn;
-    class FS danger;
-```
+| Tentativa | Atingiu a nota de aprovação | Não atingiu |
+|---|---|---|
+| 1. Envio e avaliação formativa | Aprovado; tentativa concluída | Reabertura automática, com diagnóstico orientador |
+| 2. Refação e nova avaliação | Aprovado | Segunda reabertura, com diagnóstico aprofundado |
+| 3. Última refação e avaliação final | Aprovado | Encaminhamento para a Fila de Socorro (professor) |
 
 ### Regras do Ciclo
 1. **Tentativa 1 (Exploratória e Diagnóstica):** O cursante elabora sua resposta inicial. Caso sua pontuação na rubrica fique abaixo da nota de corte da tarefa, o Moodle não encerra o processo: ele reabre a submissão e apresenta um diagnóstico detalhado, destacando pontos fortes e pontos a melhorar em cada critério da rubrica.
@@ -67,9 +40,10 @@ flowchart TD
 
 O tratamento de dados de estudantes em ambientes virtuais de aprendizagem exige rigor absoluto quanto à privacidade e à proteção de dados pessoais (Lei Geral de Proteção de Dados — Lei nº 13.709/2018 e GDPR).
 
-{: .warning }
-> **Garantia de Não Exposição:**  
-> Nenhum dado identificador do cursante (como nome, endereço de e-mail, CPF, matrícula institucional ou número de telefone) é transmitido aos servidores do modelo de inteligência artificial.
+:::caution[Atenção]
+**Garantia de Não Exposição:**
+Nenhum dado identificador do cursante (como nome, endereço de e-mail, CPF, matrícula institucional ou número de telefone) é transmitido aos servidores do modelo de inteligência artificial.
+:::
 
 ### Como funciona a sanitização em tempo real:
 - **Higienização Léxica Prévia:** Antes de compilar a mensagem enviada à IA, o Avalis intercepta o texto da submissão e substitui expressões regulares que correspondam a identificadores pessoais:

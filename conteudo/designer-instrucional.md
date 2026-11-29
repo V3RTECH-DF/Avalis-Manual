@@ -1,10 +1,12 @@
 ---
-title: 3. Designer Instrucional e Professor
-layout: default
-nav_order: 4
+title: Guia do designer instrucional e do professor
+sidebar:
+  label: Designer instrucional e professor
+tema: atividades
+ordem: 1
+papeis:
+  - professor
 ---
-
-# 3. Guia do Designer Instrucional e Professor
 
 Este guia apresenta as diretrizes pedagógicas e técnicas para que designers instrucionais e professores estruturem tarefas, rubricas e fóruns com o suporte inteligente do Avalis.
 
@@ -27,9 +29,10 @@ Ao criar ou editar uma atividade do tipo **Tarefa**:
    - **Instruções Pedagógicas Personalizadas para a IA (`custom_prompt`):** Espaço para o professor ou designer instrucional personalizar o tom (ex.: acolhedor, rigoroso), foco conceitual específico ou exigências metodológicas desta atividade. Se deixado em branco, a IA aplicará as diretrizes institucionais automaticamente.
    - **Materiais de Apoio do Curso:** Selecione módulos do curso para fundamentar e ancorar as respostas da IA nos materiais da disciplina.
 
-{: .tip }
-> **Segredo Pedagógico do Gabarito Oculto:**  
-> O campo *Gabarito Oculto* **nunca é visível para os estudantes**. Ele serve exclusivamente como guia de balizamento para a IA, indicando argumentos essenciais esperados, referências teóricas obrigatórias e equívocos frequentes que devem ser apontados no diagnóstico.
+:::tip[Dica]
+**Segredo Pedagógico do Gabarito Oculto:**
+O campo *Gabarito Oculto* **nunca é visível para os estudantes**. Ele serve exclusivamente como guia de balizamento para a IA, indicando argumentos essenciais esperados, referências teóricas obrigatórias e equívocos frequentes que devem ser apontados no diagnóstico.
+:::
 
 ---
 
@@ -44,9 +47,10 @@ A precisão da inteligência artificial depende diretamente da qualidade da reda
 | **Fundamentação Teórica** | Não cita os autores estudados na Unidade 2 ou apresenta conceitos incorretos. | Cita autores, mas sem conectar diretamente com a proposta prática. | Aplica corretamente os conceitos da Unidade 2 articulados com a situação proposta. | Demonstra domínio profundo, contrastando autores e propondo soluções fundamentadas. |
 | **Clareza e Estrutura** | Texto confuso, sem divisão de tópicos e com erros graves de concordância. | Estrutura compreensível, mas com transições abruptas entre parágrafos. | Texto fluido, bem pontuado, com introdução, desenvolvimento e conclusão claros. | Redação impecável, vocabulário técnico preciso e excelente coesão textual. |
 
-{: .important }
-> **Evite Critérios Subjetivos:**  
-> Prefira descrições operacionais e observáveis (ex.: *"apresenta ao menos dois exemplos práticos"*) em vez de adjetivos vagos como *"trabalho bom"* ou *"satisfatório"*.
+:::danger[Importante]
+**Evite Critérios Subjetivos:**
+Prefira descrições operacionais e observáveis (ex.: *"apresenta ao menos dois exemplos práticos"*) em vez de adjetivos vagos como *"trabalho bom"* ou *"satisfatório"*.
+:::
 
 ---
 
@@ -63,20 +67,13 @@ O Avalis compila automaticamente três camadas de informação para contextualiz
 
 O Avalis pode atuar como um mediador socrático nos Fóruns de Discussão da turma.
 
-```mermaid
-sequenceDiagram
-    autonumber
-    actor Aluno as Cursante
-    participant Forum as Fórum de Dúvidas
-    participant Avalis as Avalis Tutor
-    actor Prof as Professor / Tutor
-
-    Aluno->>Forum: "Não entendi a diferença entre Piaget e Vygotsky na Unidade 1"
-    Forum->>Avalis: Evento post_created capturado
-    Note over Avalis: Higieniza dados e lê materiais da Unidade 1
-    Avalis-->>Forum: Resposta Socrática com badge "Tutor Virtual Avalis"<br/>"Excelente pergunta! Enquanto Piaget foca no desenvolvimento biológico individual, repare na pág. 14 como Vygotsky destaca a mediação social..."
-    Prof->>Forum: Visualiza a interação e complementa caso necessário
-```
+::::passos
+1. O cursante pergunta no fórum, por exemplo: "Não entendi a diferença entre Piaget e Vygotsky na Unidade 1".
+2. O Avalis captura o evento de nova mensagem (`post_created`).
+3. O Avalis higieniza os dados e lê os materiais da Unidade 1.
+4. O Avalis responde no fórum, de forma socrática, com o selo "Tutor Virtual Avalis". Exemplo: "Excelente pergunta! Enquanto Piaget foca no desenvolvimento biológico individual, repare na pág. 14 como Vygotsky destaca a mediação social…"
+5. O professor ou tutor vê a interação e complementa, se necessário.
+::::
 
 ### Configuração do Tutor no Fórum
 1. Nas configurações do Fórum, marque a opção **Ativar Tutor Virtual Avalis**.
